@@ -12,7 +12,7 @@ export class WorldScene extends Phaser.Scene {
   preload() {
     this.load.image("ash", "./assets/ash.svg");
     this.load.image("hollowed", "./assets/hollowed.svg");
-    this.load.image("chapel-bg", "./assets/broken-chapel.svg");
+    this.load.image("chapel-bg", "./assets/broken-chapel.svg");\n    this.load.image("village-bg", "./assets/ashen-village.svg");\n    this.load.image("woods-bg", "./assets/weeping-woods.svg");\n    this.load.image("belfry-bg", "./assets/drowned-belfry.svg");\n    this.load.image("crypt-bg", "./assets/bellkeepers-crypt.svg");
     this.load.image("mira", "./assets/mira.svg");
     this.load.image("bram", "./assets/bram.svg");
     this.load.image("bellkeeper", "./assets/bellkeeper.svg");
@@ -64,7 +64,7 @@ export class WorldScene extends Phaser.Scene {
     ],0xc09a72);
     this.npcs = [this.mira,this.bram];
 
-    this.boss = new Bellkeeper(this, 4860, 575);
+    this.boss = new Bellkeeper(this, 4510, 575);
     this.physics.add.collider(this.boss, this.platforms);
     this.boss.setActive(true);
     if (this.save.bossDefeated) {
@@ -132,7 +132,7 @@ export class WorldScene extends Phaser.Scene {
       g.fillStyle(0x0a0d12,0.7);
       g.fillRect(x-5,620-h+4,10,h-4);
     }
-    for(let i=0;i<42;i++){
+    for(let i=0;i<12;i++){
       const x=45+i*124,len=60+((i*31)%130);
       g.lineStyle(1,0x77716a,0.35);
       g.lineBetween(x,0,x+Math.sin(i)*9,len);
@@ -253,7 +253,7 @@ export class WorldScene extends Phaser.Scene {
     for(const enemy of this.enemies.getChildren())if(enemy.active)enemy.update(time,this.player);
     for(const npc of this.npcs)npc.update(this.player);
     this.updateCheckpoints();
-    if(this.boss&&this.player.x>4440)this.boss.awaken();
+    if(this.boss&&this.player.x>4050)this.boss.awaken();
     if(this.boss?.active)this.boss.update(time,this.player);
     for(const e of this.embers){
       e.mote.y-=e.speed*delta/1000;
