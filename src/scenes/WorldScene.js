@@ -13,7 +13,7 @@ export class WorldScene extends Phaser.Scene {
   constructor() { super("WorldScene"); }
 
   preload() {
-    this.load.image("ash", "./assets/ash.svg");
+    this.load.spritesheet("ash", "./assets/ash-sheet.svg", { frameWidth: 96, frameHeight: 128 });
     this.load.image("hollowed", "./assets/hollowed.svg");
     this.load.image("oathbound", "./assets/oathbound.svg");
     this.load.image("mourning-wisp", "./assets/mourning-wisp.svg");
@@ -33,6 +33,7 @@ export class WorldScene extends Phaser.Scene {
     this.chapterComplete = false;
     this.bellWaves = [];
     this.physics.world.setBounds(0, 0, this.worldWidth, 720);
+    this.createAnimations();
     this.cameras.main.setBounds(0, 0, this.worldWidth, 720);
 
     const regions = [
@@ -144,6 +145,33 @@ export class WorldScene extends Phaser.Scene {
         {name:"Mira",text:"Then we find out what has been knocking."}
       ]);
     }
+  }
+
+  createAnimations() {
+    this.anims.create({
+      key: "ash-idle",
+      frames: this.anims.generateFrameNumbers("ash", { start: 0, end: 1 }),
+      frameRate: 3,
+      repeat: -1
+    });
+    this.anims.create({
+      key: "ash-run",
+      frames: this.anims.generateFrameNumbers("ash", { start: 2, end: 3 }),
+      frameRate: 9,
+      repeat: -1
+    });
+    this.anims.create({
+      key: "ash-jump",
+      frames: [{ key: "ash", frame: 4 }],
+      frameRate: 1,
+      repeat: 0
+    });
+    this.anims.create({
+      key: "ash-fall",
+      frames: [{ key: "ash", frame: 5 }],
+      frameRate: 1,
+      repeat: 0
+    });
   }
 
   createArchitecture() {
