@@ -51,17 +51,24 @@ export class Bellkeeper extends Phaser.Physics.Arcade.Sprite {
       this.tell.strokeCircle(this.x, this.y - 28, 65 + Math.sin(time / 55) * 5);
       if (time >= this.stateUntil) {
         this.state = "strike";
-        this.stateUntil = time + 230;
         const distance = Math.abs(player.x - this.x);
-        if (distance < (this.phase === 2 ? 230 : 190) && Math.abs(player.y - this.y) < 100) {
-          player.takeDamage(1, this.x, time);
-          player.setVelocityX(this.direction * -340);
+        if (this.phase === 1) {
+          this.stateUntil = time + 230;
+          if (distance < 190 && Math.abs(player.y - this.y) < 100) {
+            player.takeDamage(1, this.x, time);
+            player.setVelocityX(this.direction * -340);
+          }
+        } else {
+          this.stateUntil = time + 310;
+          this.scene.spawnBellWave(this.x, this.direction, this.phase === 3);
+          this.setVelocityX(this.direction * 105);
         }
         this.scene.cameras.main.shake(170, 0.006);
         this.scene.spawnDust(this.x, this.y, 18, 0xb68a69);
       }
     } else if (this.state === "strike") {
-      this.setVelocityX(this.direction * (this.phase === 3 ? 280 : 190));
+      if (this.phase === 1) this.setVelocityX(this.direction * 190);
+      else this.setVelocityX(this.direction * 105);
       if (time >= this.stateUntil) {
         this.state = "recover";
         this.stateUntil = time + 540;
