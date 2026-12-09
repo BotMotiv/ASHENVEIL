@@ -22,7 +22,7 @@ Use `npm run build` to create a production build in `dist/`.
 | A / D or ← / → | Move |
 | Space / W / ↑ | Jump (jump buffering and coyote time supported) |
 | J / Left mouse | Gravecut — quick sword slash |
-| L | Cinderfall — slower, stronger strike |
+| L | Cinderfall — slower, stronger strike that can break Oathbound guards |
 | K / Shift | Ashen Dash — unlocked after the Bellkeeper |
 | E | Talk, use the forge or activate a checkpoint |
 | Esc | Pause / resume |
@@ -35,6 +35,7 @@ Use `npm run build` to create a production build in `dist/`.
 - Mira and Bram as interactable NPCs
 - Hollowed Pilgrim enemies with patrol, pursuit, attack telegraph and recovery states
 - Cinderling ambushers in the Weeping Woods and Drowned Belfry, with a pulsing wind-up and leaping strike
+- Oathbound shield guardians in the Drowned Belfry: frontal light attacks are blocked, while Cinderfall heavy strikes break their guard and open a punish window
 - Two persistent checkpoints
 - Bellkeeper boss encounter with three escalating phases, armour-break transitions and travelling bell shockwaves in phases two and three
 - Bell Shard reward, Ashen Dash unlock and Bram's Mourning Edge reforging
