@@ -62,11 +62,11 @@ The SVG artwork in `assets/` is original project artwork. Phaser is loaded from 
 
 ## Quality gate
 
-A GitHub Actions workflow is configured to run the Vite production build; no successful run has been confirmed yet. A successful build does not replace a real browser playtest, combat tuning, visual inspection or accessibility review. Do not label the chapter release-ready until those checks pass.
+A previous revision passed the GitHub Actions Vite production build. The latest Ash animation changes are awaiting their own build result. The current eight-frame Ash sheet is a first-pass pose-variation prototype built from the existing drawing; it is not finished frame-by-frame character animation. A successful build does not replace a real browser playtest, combat tuning, visual inspection or accessibility review. Do not label the chapter release-ready until those checks pass.
 
 ## Next production pass
 
-- Expand Ash movement animation into dedicated frame-by-frame idle, run, jump and fall art; add unique attack and dash frames
+- Replace the current pose-variation prototype with genuinely redrawn frame-by-frame idle, run, jump, fall, dash and attack art
 - Dedicated frame-by-frame animation sets for NPCs, Hollowed and Bellkeeper
 - More enemy families and environmental hazards
 - Forge menu, weapon upgrade feedback and additional progression rewards
