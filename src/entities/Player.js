@@ -22,6 +22,10 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
     this.dashCooldownUntil = 0;
     this.attackUntil = 0;
     this.attackCooldownUntil = 0;
+    this.attackDamage = 1;
+    this.attackDuration = 230;
+    this.jumpBufferUntil = 0;
+    this.coyoteUntil = 0;
     this.invulnerableUntil = 0;
     this.hitTargets = new Set();
     this.wasGrounded = false;
@@ -31,6 +35,7 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
       jump: Phaser.Input.Keyboard.KeyCodes.SPACE,
       up: Phaser.Input.Keyboard.KeyCodes.W,
       attack: Phaser.Input.Keyboard.KeyCodes.J,
+      heavy: Phaser.Input.Keyboard.KeyCodes.L,
       dash: Phaser.Input.Keyboard.KeyCodes.K,
       shift: Phaser.Input.Keyboard.KeyCodes.SHIFT,
       esc: Phaser.Input.Keyboard.KeyCodes.ESC
@@ -54,6 +59,7 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
     const dashPressed = Phaser.Input.Keyboard.JustDown(this.keys.dash) ||
       Phaser.Input.Keyboard.JustDown(this.keys.shift);
     const attackPressed = Phaser.Input.Keyboard.JustDown(this.keys.attack);
+    const heavyPressed = Phaser.Input.Keyboard.JustDown(this.keys.heavy);
 
     if (left) this.facing = -1;
     if (right) this.facing = 1;
@@ -116,7 +122,7 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
   drawAttack(time) {
     this.attackFx.clear();
     if (time >= this.attackUntil) return;
-    const progress = 1 - (this.attackUntil - time) / 230;
+    const progress = 1 - (this.attackUntil - time) / this.attackDuration;
     const cx = this.x + this.facing * 25;
     const cy = this.y - 1;
     const reach = 62 + Math.sin(progress * Math.PI) * 12;
@@ -137,7 +143,7 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
       const dy = Math.abs(enemy.y - this.y);
       if (Math.sign(dx) === this.facing && Math.abs(dx) < 112 && dy < 74) {
         this.hitTargets.add(enemy);
-        enemy.takeDamage(1, this.facing);
+        enemy.takeDamage(this.attackDamage, this.facing);
       }
     }
   }
