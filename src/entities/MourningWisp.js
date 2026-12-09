@@ -29,7 +29,6 @@ export class MourningWisp extends Phaser.Physics.Arcade.Sprite {
     const dx = player.x - this.x;
     const distance = Math.hypot(dx, player.y - this.y);
     this.phase += delta * 0.0018;
-    this.setY(this.originY + Math.sin(this.phase) * 23);
     this.setFlipX(dx < 0);
     this.rotation = Math.sin(this.phase * 0.7) * 0.055;
     if (time < this.flashUntil) this.setTint(0xffe0c6);
@@ -77,7 +76,7 @@ export class MourningWisp extends Phaser.Physics.Arcade.Sprite {
         this.setVelocity(0, 0);
       } else {
         const targetX = Phaser.Math.Clamp(player.x + (dx > 0 ? -190 : 190), this.patrolMin, this.patrolMax);
-        const targetY = Phaser.Math.Clamp(player.y - 95, 245, 485);
+        const targetY = Phaser.Math.Clamp(player.y - 95 + Math.sin(this.phase) * 22, 245, 485);
         this.setVelocity(
           Phaser.Math.Clamp((targetX - this.x) * 0.7, -115, 115),
           Phaser.Math.Clamp((targetY - this.y) * 0.55, -85, 85)
