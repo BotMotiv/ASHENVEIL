@@ -4,8 +4,6 @@ import Phaser from "phaser";
 // here bundles the engine with the app instead of relying on a third-party CDN.
 window.Phaser = Phaser;
 
-const { WorldScene } = await import("./scenes/WorldScene.js");
-
 const config = {
   type: Phaser.AUTO,
   parent: "game",
@@ -30,13 +28,13 @@ const config = {
       gravity: { y: 1700 },
       debug: false
     }
-  },
-  scene: [WorldScene]
+  }
 };
 
-function startGame() {
+async function startGame() {
   try {
-    const game = new Phaser.Game(config);
+    const { WorldScene } = await import("./scenes/WorldScene.js");
+    const game = new Phaser.Game({ ...config, scene: [WorldScene] });
     window.__ASHENVEIL_GAME__ = game;
   } catch (error) {
     console.error("ASHENVEIL failed to start:", error);
