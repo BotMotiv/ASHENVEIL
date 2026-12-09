@@ -116,7 +116,9 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
     if(grounded&&!dashing)this.rotation=moving?Math.sin(time/65)*0.035:Math.sin(time/410)*0.012;
     else this.rotation=Phaser.Math.Clamp(this.body.velocity.y/900,-0.16,0.16);
 
-    const animationKey = dashing ? "ash-run" :
+    const attacking = time < this.attackUntil;
+    const animationKey = attacking ? (this.attackKind === "heavy" ? "ash-heavy" : "ash-attack") :
+      dashing ? "ash-run" :
       this.body.velocity.y < -55 ? "ash-jump" :
       this.body.velocity.y > 75 ? "ash-fall" :
       grounded && moving ? "ash-run" : "ash-idle";
