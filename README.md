@@ -6,55 +6,67 @@ A dark-fantasy 2D action-platformer built for the browser with Phaser 3.
 > The Hollow Flame has gone out. Beneath the kingdom of Veyr, something has begun to answer the bells.
 
 ## Run locally
-No build step is required for this first browser milestone. Serve the repository root with any static HTTP server (ES modules and SVG assets should be served over HTTP, not opened as file://).
 
-Examples:
-- VS Code: install the free Live Server extension, then open `index.html`.
-- Node.js: `npx http-server .`
-- Python: `python -m http.server 8080`
+1. Install Node.js 22 LTS or newer.
+2. Clone this repository.
+3. Run `npm install`.
+4. Run `npm run dev`.
+5. Open the local URL printed by Vite.
 
-Open the local URL shown by the server.
+Use `npm run build` to create a production build in `dist/`.
 
 ## Controls
+
 | Input | Action |
 |---|---|
 | A / D or ← / → | Move |
-| Space / W / ↑ | Jump |
-| J / Left mouse | Gravecut (sword attack) |
-| K / Shift | Ashen Dash |
+| Space / W / ↑ | Jump (jump buffering and coyote time supported) |
+| J / Left mouse | Gravecut — quick sword slash |
+| L | Cinderfall — slower, stronger strike |
+| K / Shift | Ashen Dash — unlocked after the Bellkeeper |
+| E | Talk, use the forge or activate a checkpoint |
 | Esc | Pause / resume |
+| R | Reset chapter from pause; retry after defeat |
 
-## Current milestone
-- Phaser 3 browser runtime and responsive scaling
-- Player movement, jump, dash, attack and invulnerability frames
-- Enemy pursuit, contact damage, health and defeat
-- Camera-follow exploration space with layered SVG scenery
-- HUD, pause state, checkpoint-style restart after defeat
+## Chapter I content
+
+- Five distinct regions: Broken Chapel, Ashen Village, Weeping Woods, Drowned Belfry and Bellkeeper's Crypt
+- Opening scene with Mira and the mystery of Ash's mark
+- Mira and Bram as interactable NPCs
+- Hollowed Pilgrim enemies with patrol, pursuit, attack telegraph and recovery states
+- Two persistent checkpoints
+- Bellkeeper boss encounter with three escalating phases
+- Bell Shard reward, Ashen Dash unlock and Bram's Mourning Edge reforging
+- Chapter completion scene after the crypt
+
+Progress is stored in the browser's local storage. Use the pause menu's reset option to clear the chapter save.
 
 ## Project structure
+
 ```
-assets/             Original SVG game art
-src/entities/       Player and enemy actors
-src/scenes/         Phaser scenes and world setup
+assets/             Original SVG character and region artwork
+src/entities/       Player, NPC, enemy and boss actors
+src/scenes/         Chapter world and game scene
+src/systems/        Dialogue and save systems
 src/ui/             HUD and presentation
+docs/               Development notes and production roadmap
 index.html          Browser entry point
 styles.css          Game shell and loading screen
 ```
 
 ## Art and licensing
-The initial art in `assets/` is original project artwork authored for ASHENVEIL. Phaser is loaded from its public CDN for this prototype; Phaser is an open-source framework. Before release, pin and vendor the runtime if an offline/self-contained build is required.
 
-## Development principles
-- Keep gameplay systems modular and testable.
-- Prefer original assets or assets with clearly compatible licenses.
-- Never treat generated or placeholder art as final production art.
-- Verify gameplay in an actual browser before calling a milestone complete.
+The SVG artwork in `assets/` is original project artwork. Phaser is loaded from its public CDN in `index.html`; the game currently requires an internet connection for the Phaser runtime and web fonts. A self-contained offline release should vendor and pin those dependencies.
 
-## Roadmap
-1. **Foundation** — playable movement/combat test area (current).
-2. **The Broken Chapel** — opening sequence, dialogue, checkpoint and first encounter.
-3. **Ashen Village** — NPCs, shops, lore and first branching paths.
-4. **Weeping Woods** — traversal challenge and enemy variety.
-5. **The Drowned Belfry** — Bellkeeper boss and Ashen Dash unlock.
-6. **Bellkeeper's Crypt** — chapter finale and revelation.
+## Quality gate
 
+A GitHub Actions workflow is configured to run the Vite production build; no successful run has been confirmed yet. A successful build does not replace a real browser playtest, combat tuning, visual inspection or accessibility review. Do not label the chapter release-ready until those checks pass.
+
+## Next production pass
+
+- Dedicated frame-by-frame animation sets for Ash, NPCs, Hollowed and Bellkeeper
+- More enemy families and environmental hazards
+- Forge menu, weapon upgrade feedback and additional progression rewards
+- More authored set pieces, dialogue branches and lore
+- Sound design, music, accessibility options and gamepad support
+- Full browser playtest and balance pass
