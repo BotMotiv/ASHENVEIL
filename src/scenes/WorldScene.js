@@ -1,5 +1,6 @@
 import { Player } from "../entities/Player.js";
 import { Hollowed } from "../entities/Hollowed.js";
+import { Cinderling } from "../entities/Cinderling.js";
 import { NPC } from "../entities/NPC.js";
 import { Bellkeeper } from "../entities/Bellkeeper.js";
 import { HUD } from "../ui/HUD.js";
@@ -60,6 +61,8 @@ export class WorldScene extends Phaser.Scene {
       [820,585,700,970],[1420,585,1270,1560],[2300,585,2140,2490],
       [3000,585,2810,3220],[3880,585,3730,4050],[4350,585,4200,4490]
     ].forEach(args => this.spawnEnemy(...args));
+    this.spawnCinderling(2580,585,2460,2770);
+    this.spawnCinderling(3970,585,3800,4080);
     this.physics.add.collider(this.enemies, this.platforms);
     this.physics.add.collider(this.enemies, this.enemies);
 
@@ -184,6 +187,12 @@ export class WorldScene extends Phaser.Scene {
 
   spawnEnemy(x,y,min,max){
     const enemy=new Hollowed(this,x,y,min,max).setDepth(16);
+    this.enemies.add(enemy);
+    return enemy;
+  }
+
+  spawnCinderling(x,y,min,max){
+    const enemy=new Cinderling(this,x,y,min,max);
     this.enemies.add(enemy);
     return enemy;
   }
