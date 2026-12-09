@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#101923"/><stop offset=".55" stop-color="#30363d"/><stop offset="1" stop-color="#111820"/></linearGradient><radialGradient id="moon"><stop stop-color="#d3c9b8" stop-opacity=".25"/><stop offset="1" stop-color="#d3c9b8" stop-opacity="0"/></radialGradient></defs>
+<rect width="1280" height="720" fill="url(#sky)"/><ellipse cx="880" cy="220" rx="390" ry="320" fill="url(#moon)"/><circle cx="880" cy="190" r="65" fill="#d6cbbb" opacity=".14"/>
+<g fill="#111720" stroke="#343a40" stroke-width="8">
+<path d="M60 620 L100 250 L190 180 L280 250 L320 620Z"/><path d="M310 620 L350 190 L470 100 L590 190 L630 620Z"/>
+<path d="M650 620 L690 160 L820 45 L950 160 L990 620Z"/><path d="M970 620 L1010 235 L1110 155 L1210 235 L1250 620Z"/>
+</g>
+<g fill="none" stroke="#77746e" stroke-width="5" opacity=".42"><path d="M450 0 L450 350 M470 0 L470 310 M820 0 L820 280 M840 0 L840 330"/><path d="M0 500 Q250 450 500 510 T1000 500 T1280 490"/></g>
+<path d="M0 585 Q200 535 430 580 T850 565 T1280 560 L1280 720 L0 720Z" fill="#0b1118"/>
+<g fill="#9a7d64" opacity=".2"><circle cx="250" cy="540" r="4"/><circle cx="510" cy="600" r="3"/><circle cx="920" cy="550" r="4"/><circle cx="1130" cy="610" r="3"/></g>
+<path d="M590 420 Q640 340 690 420 L670 490 L610 490Z" fill="#171c22" stroke="#706b62" stroke-width="5"/><path d="M630 410 L650 460 L670 410" stroke="#b18c68" stroke-width="4" fill="none"/>
+</svg>
