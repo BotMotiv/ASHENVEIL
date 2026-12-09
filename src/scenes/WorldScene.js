@@ -120,7 +120,6 @@ export class WorldScene extends Phaser.Scene {
 
   addPlatform(x, y, width, height, color) {
     const p = this.add.rectangle(x, y, width, height, color).setStrokeStyle(2, 0x49413b, 0.8);
-    this.physics.add.existing(p, true);
     this.platforms.add(p);
     const cap = this.add.rectangle(x, y - height / 2 + 2, width, 4, 0x777066, 0.35).setDepth(3);
     return p;
