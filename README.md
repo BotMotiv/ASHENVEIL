@@ -46,7 +46,7 @@ Progress is stored in the browser's local storage. Use the pause menu's reset op
 ## Project structure
 
 ```
-assets/             Original SVG character and region artwork
+assets/             Original SVG character art and Ash movement sprite sheet
 src/entities/       Player, NPC, enemy and boss actors
 src/scenes/         Chapter world and game scene
 src/systems/        Dialogue and save systems
@@ -66,7 +66,8 @@ A GitHub Actions workflow is configured to run the Vite production build; no suc
 
 ## Next production pass
 
-- Dedicated frame-by-frame animation sets for Ash, NPCs, Hollowed and Bellkeeper
+- Expand Ash movement animation into dedicated frame-by-frame idle, run, jump and fall art; add unique attack and dash frames
+- Dedicated frame-by-frame animation sets for NPCs, Hollowed and Bellkeeper
 - More enemy families and environmental hazards
 - Forge menu, weapon upgrade feedback and additional progression rewards
 - More authored set pieces, dialogue branches and lore
