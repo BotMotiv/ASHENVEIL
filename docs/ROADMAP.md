@@ -25,7 +25,8 @@
 - [x] Chapter finale after the crypt
 
 ### Remaining production work
-- [ ] Additional enemy families: Cinderling, Oathbound and Mourning Wisp
+- [x] Cinderling leap-attacker enemy in the Weeping Woods and Drowned Belfry
+- [ ] Additional enemy families: Oathbound and Mourning Wisp
 - [ ] Environmental bell hazards and traversal puzzles
 - [ ] Expanded NPC dialogue and lore objects
 - [ ] Dedicated animation sets for Ash, NPCs, enemies and boss
