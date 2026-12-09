@@ -8,9 +8,9 @@
 - [x] First original SVG character and environment assets
 - [ ] Browser smoke test and production build
 - [ ] Dedicated player animation set
-- [ ] Enemy attack telegraphs and hit reactions
+- [x] Enemy attack telegraphs and hit reactions
 
-## Chapter I — The Drowned Belfry
+## Chapter I — The Drowned Belfry\n\n### Current implementation\n- [x] Five region backdrops and area-name transitions\n- [x] Mira and Bram dialogue interactions\n- [x] Local checkpoints and chapter progress persistence\n- [x] Hollowed Pilgrim attack tells and recovery\n- [x] Bellkeeper boss encounter with three escalating phases\n- [ ] Full story scene scripting, additional enemy families, forge upgrades and ability unlocks
 1. **The Broken Chapel** — opening scene, Mira's warning, first Hollowed encounter
 2. **Ashen Village** — Bram's forge, the Well Child, safe hub and first upgrades
 3. **Weeping Woods** — branching paths, Cinderlings, Oathbound and traversal test
