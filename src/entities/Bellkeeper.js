@@ -105,11 +105,9 @@ export class Bellkeeper extends Phaser.Physics.Arcade.Sprite {
     this.scene.tweens.add({
       targets: this, alpha: 0, scale: 1.8, duration: 1400,
       onComplete: () => {
+        const scene = this.scene;
         this.destroy();
-        this.tell.destroy();
-        this.healthBar.destroy();
-        this.label.destroy();
-        this.scene.onBellkeeperDefeated();
+        scene.onBellkeeperDefeated();
       }
     });
   }
