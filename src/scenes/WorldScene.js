@@ -1,6 +1,7 @@
 import { Player } from "../entities/Player.js";
 import { Hollowed } from "../entities/Hollowed.js";
 import { Cinderling } from "../entities/Cinderling.js";
+import { Oathbound } from "../entities/Oathbound.js";
 import { NPC } from "../entities/NPC.js";
 import { Bellkeeper } from "../entities/Bellkeeper.js";
 import { HUD } from "../ui/HUD.js";
@@ -13,6 +14,7 @@ export class WorldScene extends Phaser.Scene {
   preload() {
     this.load.image("ash", "./assets/ash.svg");
     this.load.image("hollowed", "./assets/hollowed.svg");
+    this.load.image("oathbound", "./assets/oathbound.svg");
     this.load.image("chapel-bg", "./assets/broken-chapel.svg");
     this.load.image("village-bg", "./assets/ashen-village.svg");
     this.load.image("woods-bg", "./assets/weeping-woods.svg");
@@ -63,6 +65,7 @@ export class WorldScene extends Phaser.Scene {
     ].forEach(args => this.spawnEnemy(...args));
     this.spawnCinderling(2580,585,2460,2770);
     this.spawnCinderling(3970,585,3800,4080);
+    this.spawnOathbound(4185,575,4100,4380);
     this.physics.add.collider(this.enemies, this.platforms);
     this.physics.add.collider(this.enemies, this.enemies);
 
@@ -187,6 +190,12 @@ export class WorldScene extends Phaser.Scene {
 
   spawnEnemy(x,y,min,max){
     const enemy=new Hollowed(this,x,y,min,max).setDepth(16);
+    this.enemies.add(enemy);
+    return enemy;
+  }
+
+  spawnOathbound(x,y,min,max){
+    const enemy=new Oathbound(this,x,y,min,max);
     this.enemies.add(enemy);
     return enemy;
   }
