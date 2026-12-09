@@ -27,7 +27,7 @@
 ### Remaining production work
 - [x] Cinderling leap-attacker enemy in the Weeping Woods and Drowned Belfry
 - [x] Oathbound shield guardian with directional blocking and heavy-attack guard break
-- [ ] Mourning Wisp enemy family
+- [x] Mourning Wisp floating ranged enemy with a visible charge tell and aimed projectile
 - [ ] Environmental bell hazards and traversal puzzles
 - [ ] Expanded NPC dialogue and lore objects
 - [ ] Dedicated animation sets for Ash, NPCs, enemies and boss
