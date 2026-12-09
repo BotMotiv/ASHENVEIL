@@ -17,7 +17,7 @@ export class HUD {
       this.health.push(heart);
       this.root.add(heart);
     }
-    this.hint = scene.add.text(1248, 26, "J  ·  GRAVECUT     L  ·  CINDERFALL     K  ·  DASH", {
+    this.hint = scene.add.text(1248, 26, "J  ·  GRAVECUT     L  ·  CINDERFALL     K  ·  SEALED", {
       fontFamily: "Inter, sans-serif", fontSize: "9px", color: "#a9a39b", letterSpacing: 1
     }).setOrigin(1, 0);
     this.root.add(this.hint);
