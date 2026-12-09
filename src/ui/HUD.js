@@ -7,7 +7,7 @@ export class HUD {
     this.title = scene.add.text(28, 22, "THE BROKEN CHAPEL", {
       fontFamily: "Cinzel, serif", fontSize: "13px", color: "#e0d6c8", letterSpacing: 3
     });
-    this.subtitle = scene.add.text(29, 43, "VEYＲ · THE LOWER KINGDOM", {
+    this.subtitle = scene.add.text(29, 43, "VEYR · THE LOWER KINGDOM", {
       fontFamily: "Inter, sans-serif", fontSize: "8px", color: "#92908c", letterSpacing: 2
     });
     this.root.add([this.title, this.subtitle]);
