@@ -5,6 +5,10 @@ A dark-fantasy 2D action-platformer built for the browser with Phaser 3.
 
 > The Hollow Flame has gone out. Beneath the kingdom of Veyr, something has begun to answer the bells.
 
+## Browser release
+
+The project is configured for deployment to GitHub Pages from the `chapter-one-ready` branch using the GitHub Actions workflow in `.github/workflows/deploy-pages.yml`.
+
 ## Run locally
 
 1. Install Node.js 22 LTS or newer.
@@ -62,7 +66,7 @@ The SVG artwork in `assets/` is original project artwork. Phaser is loaded from 
 
 ## Quality gate
 
-A previous revision passed the GitHub Actions Vite production build. The latest Ash animation changes are awaiting their own build result. The current eight-frame Ash sheet is a first-pass pose-variation prototype built from the existing drawing; it is not finished frame-by-frame character animation. A successful build does not replace a real browser playtest, combat tuning, visual inspection or accessibility review. Do not label the chapter release-ready until those checks pass.
+The Vite production build has passed in GitHub Actions. The current eight-frame Ash sheet is a first-pass pose-variation prototype built from the existing drawing; it is not finished frame-by-frame character animation. A successful build does not replace a real browser playtest, combat tuning, visual inspection or accessibility review. Do not label the chapter release-ready until those checks pass.
 
 ## Next production pass
 
