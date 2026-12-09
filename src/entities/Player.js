@@ -130,6 +130,7 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
 
   resolveAttack() {
     const enemies = this.scene.enemies.getChildren();
+    if (this.scene.boss?.active && !this.scene.boss.dead) enemies.push(this.scene.boss);
     for (const enemy of enemies) {
       if (!enemy.active || this.hitTargets.has(enemy)) continue;
       const dx = enemy.x - this.x;
