@@ -15,9 +15,6 @@ export class NPC extends Phaser.GameObjects.Container {
     this.accent = accent;
     this.setDepth(22);
     this.setSize(62, 108);
-    scene.physics.add.existing(this, true);
-    this.body.setSize(62, 108);
-    this.body.setOffset(-31, -108);
   }
 
   update(player) {
