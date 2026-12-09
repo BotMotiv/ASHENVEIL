@@ -2,6 +2,7 @@ import { Player } from "../entities/Player.js";
 import { Hollowed } from "../entities/Hollowed.js";
 import { Cinderling } from "../entities/Cinderling.js";
 import { Oathbound } from "../entities/Oathbound.js";
+import { MourningWisp } from "../entities/MourningWisp.js";
 import { NPC } from "../entities/NPC.js";
 import { Bellkeeper } from "../entities/Bellkeeper.js";
 import { HUD } from "../ui/HUD.js";
@@ -15,6 +16,7 @@ export class WorldScene extends Phaser.Scene {
     this.load.image("ash", "./assets/ash.svg");
     this.load.image("hollowed", "./assets/hollowed.svg");
     this.load.image("oathbound", "./assets/oathbound.svg");
+    this.load.image("mourning-wisp", "./assets/mourning-wisp.svg");
     this.load.image("chapel-bg", "./assets/broken-chapel.svg");
     this.load.image("village-bg", "./assets/ashen-village.svg");
     this.load.image("woods-bg", "./assets/weeping-woods.svg");
@@ -66,6 +68,7 @@ export class WorldScene extends Phaser.Scene {
     this.spawnCinderling(2580,585,2460,2770);
     this.spawnCinderling(3970,585,3800,4080);
     this.spawnOathbound(4185,575,4100,4380);
+    this.spawnMourningWisp(3740,410,3600,3990);
     this.physics.add.collider(this.enemies, this.platforms);
     this.physics.add.collider(this.enemies, this.enemies);
 
@@ -202,6 +205,12 @@ export class WorldScene extends Phaser.Scene {
 
   spawnCinderling(x,y,min,max){
     const enemy=new Cinderling(this,x,y,min,max);
+    this.enemies.add(enemy);
+    return enemy;
+  }
+
+  spawnMourningWisp(x,y,min,max){
+    const enemy=new MourningWisp(this,x,y,min,max);
     this.enemies.add(enemy);
     return enemy;
   }
@@ -366,7 +375,7 @@ export class WorldScene extends Phaser.Scene {
       this.player.x<3500?"WEEPING WOODS":
       this.player.x<4700?"THE DROWNED BELFRY":"BELLKEEPER'S CRYPT";
     if(this.hud.title.text!==region)this.hud.title.setText(region);
-    for(const enemy of this.enemies.getChildren())if(enemy.active)enemy.update(time,this.player);
+    for(const enemy of this.enemies.getChildren())if(enemy.active)enemy.update(time,this.player,delta);
     for(const npc of this.npcs)npc.update(this.player);
     this.updateCheckpoints();
     if(this.boss&&this.player.x>4050)this.boss.awaken();
