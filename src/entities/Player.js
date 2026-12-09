@@ -105,7 +105,7 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
 
     if (lightPressed && time>=this.attackCooldownUntil) this.beginAttack(time,1+this.weaponLevel,225,390);
     if (heavyPressed && time>=this.attackCooldownUntil && !dashing) {
-      this.beginAttack(time,2+this.weaponLevel,380,820);
+      this.beginAttack(time,2+this.weaponLevel,380,820,"heavy");
       this.setVelocityX(this.facing*65);
       this.scene.cameras.main.shake(65,0.002);
       this.scene.spawnDust(this.x+this.facing*36,this.y+5,11,0xc18a68);
@@ -120,8 +120,9 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
     if(time<this.attackUntil)this.resolveAttack();
   }
 
-  beginAttack(time, damage, duration, cooldown) {
+  beginAttack(time, damage, duration, cooldown, kind = "light") {
     this.attackDamage=damage;
+    this.attackKind=kind;
     this.attackDuration=duration;
     this.attackUntil=time+duration;
     this.attackCooldownUntil=time+cooldown;
@@ -151,7 +152,7 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
       const dx=target.x-this.x,dy=Math.abs(target.y-this.y);
       if(Math.sign(dx)===this.facing&&Math.abs(dx)<116&&dy<82){
         this.hitTargets.add(target);
-        target.takeDamage(this.attackDamage,this.facing);
+        target.takeDamage(this.attackDamage,this.facing,this.attackKind);
       }
     }
   }
