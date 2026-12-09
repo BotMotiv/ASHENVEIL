@@ -34,6 +34,7 @@ Use `npm run build` to create a production build in `dist/`.
 - Opening scene with Mira and the mystery of Ash's mark
 - Mira and Bram as interactable NPCs
 - Hollowed Pilgrim enemies with patrol, pursuit, attack telegraph and recovery states
+- Cinderling ambushers in the Weeping Woods and Drowned Belfry, with a pulsing wind-up and leaping strike
 - Two persistent checkpoints
 - Bellkeeper boss encounter with three escalating phases, armour-break transitions and travelling bell shockwaves in phases two and three
 - Bell Shard reward, Ashen Dash unlock and Bram's Mourning Edge reforging
