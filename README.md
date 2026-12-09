@@ -60,7 +60,7 @@ The SVG artwork in `assets/` is original project artwork. Phaser is loaded from 
 
 ## Quality gate
 
-A GitHub Actions workflow runs the Vite production build. A successful build does not replace a real browser playtest, combat tuning, visual inspection or accessibility review. Do not label the chapter release-ready until those checks pass.
+A GitHub Actions workflow is configured to run the Vite production build; no successful run has been confirmed yet. A successful build does not replace a real browser playtest, combat tuning, visual inspection or accessibility review. Do not label the chapter release-ready until those checks pass.
 
 ## Next production pass
 
