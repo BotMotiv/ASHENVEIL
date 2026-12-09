@@ -172,6 +172,18 @@ export class WorldScene extends Phaser.Scene {
       frameRate: 1,
       repeat: 0
     });
+    this.anims.create({
+      key: "ash-attack",
+      frames: [{ key: "ash", frame: 6 }],
+      frameRate: 1,
+      repeat: 0
+    });
+    this.anims.create({
+      key: "ash-heavy",
+      frames: [{ key: "ash", frame: 7 }],
+      frameRate: 1,
+      repeat: 0
+    });
   }
 
   createArchitecture() {
