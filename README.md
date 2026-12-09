@@ -35,7 +35,7 @@ Use `npm run build` to create a production build in `dist/`.
 - Mira and Bram as interactable NPCs
 - Hollowed Pilgrim enemies with patrol, pursuit, attack telegraph and recovery states
 - Two persistent checkpoints
-- Bellkeeper boss encounter with three escalating phases
+- Bellkeeper boss encounter with three escalating phases, armour-break transitions and travelling bell shockwaves in phases two and three
 - Bell Shard reward, Ashen Dash unlock and Bram's Mourning Edge reforging
 - Chapter completion scene after the crypt
 
