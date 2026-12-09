@@ -26,6 +26,7 @@ export class WorldScene extends Phaser.Scene {
     this.worldWidth = 5200;
     this.save = SaveSystem.read();
     this.chapterComplete = false;
+    this.bellWaves = [];
     this.physics.world.setBounds(0, 0, this.worldWidth, 720);
     this.cameras.main.setBounds(0, 0, this.worldWidth, 720);
 
@@ -206,6 +207,36 @@ export class WorldScene extends Phaser.Scene {
     }
   }
 
+  spawnBellWave(x,direction,bothDirections=false){
+    const directions=bothDirections?[-1,1]:[direction];
+    for(const dir of directions){
+      const ring=this.add.ellipse(x+dir*54,650,54,18,0x9b7561,0.18)
+        .setStrokeStyle(3,0xd1aa86,0.85).setDepth(15);
+      this.bellWaves.push({ring,direction:dir,speed:bothDirections?310:370,age:0,hit:false});
+    }
+    this.cameras.main.shake(110,0.0028);
+  }
+
+  updateBellWaves(time,delta){
+    for(let i=this.bellWaves.length-1;i>=0;i--){
+      const wave=this.bellWaves[i];
+      wave.age+=delta;
+      wave.ring.x+=wave.direction*wave.speed*delta/1000;
+      wave.ring.y=650+Math.sin(wave.age/42)*3;
+      wave.ring.scaleX=1+Math.min(0.35,wave.age/1800);
+      wave.ring.setAlpha(Math.max(0.18,0.9-wave.age/2600));
+      if(!wave.hit&&Math.abs(wave.ring.x-this.player.x)<34&&Math.abs(this.player.y-585)<105){
+        wave.hit=true;
+        this.player.takeDamage(1,wave.ring.x,time);
+        wave.ring.setStrokeStyle(4,0xe4c09a,1);
+      }
+      if(wave.age>2600||wave.ring.x<0||wave.ring.x>this.worldWidth){
+        wave.ring.destroy();
+        this.bellWaves.splice(i,1);
+      }
+    }
+  }
+
   createCheckpoints(){
     this.checkpoints=[];
     for(const x of [1750,3520]){
@@ -322,6 +353,7 @@ export class WorldScene extends Phaser.Scene {
     this.updateCheckpoints();
     if(this.boss&&this.player.x>4050)this.boss.awaken();
     if(this.boss?.active)this.boss.update(time,this.player);
+    this.updateBellWaves(time,delta);
     if(this.save.bossDefeated&&this.player.x>5070)this.onChapterComplete();
     for(const e of this.embers){
       e.mote.y-=e.speed*delta/1000;
