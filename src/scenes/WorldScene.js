@@ -12,7 +12,11 @@ export class WorldScene extends Phaser.Scene {
   preload() {
     this.load.image("ash", "./assets/ash.svg");
     this.load.image("hollowed", "./assets/hollowed.svg");
-    this.load.image("chapel-bg", "./assets/broken-chapel.svg");\n    this.load.image("village-bg", "./assets/ashen-village.svg");\n    this.load.image("woods-bg", "./assets/weeping-woods.svg");\n    this.load.image("belfry-bg", "./assets/drowned-belfry.svg");\n    this.load.image("crypt-bg", "./assets/bellkeepers-crypt.svg");
+    this.load.image("chapel-bg", "./assets/broken-chapel.svg");
+    this.load.image("village-bg", "./assets/ashen-village.svg");
+    this.load.image("woods-bg", "./assets/weeping-woods.svg");
+    this.load.image("belfry-bg", "./assets/drowned-belfry.svg");
+    this.load.image("crypt-bg", "./assets/bellkeepers-crypt.svg");
     this.load.image("mira", "./assets/mira.svg");
     this.load.image("bram", "./assets/bram.svg");
     this.load.image("bellkeeper", "./assets/bellkeeper.svg");
@@ -21,12 +25,22 @@ export class WorldScene extends Phaser.Scene {
   create() {
     this.worldWidth = 5200;
     this.save = SaveSystem.read();
+    this.chapterComplete = false;
     this.physics.world.setBounds(0, 0, this.worldWidth, 720);
     this.cameras.main.setBounds(0, 0, this.worldWidth, 720);
 
-    this.add.tileSprite(0, 0, this.worldWidth, 720, "chapel-bg")
-      .setOrigin(0).setScrollFactor(0.22).setTileScale(1, 1);
-    this.add.rectangle(2600, 600, this.worldWidth, 240, 0x10151b, 0.36).setDepth(2);
+    const regions = [
+      [0, 1280, "chapel-bg"],
+      [1280, 1120, "village-bg"],
+      [2400, 1100, "woods-bg"],
+      [3500, 1200, "belfry-bg"],
+      [4700, 500, "crypt-bg"]
+    ];
+    for (const [x, width, key] of regions) {
+      this.add.tileSprite(x, 0, width, 720, key)
+        .setOrigin(0).setScrollFactor(0.22).setTileScale(1, 1);
+    }
+    this.add.rectangle(2600, 600, this.worldWidth, 240, 0x10151b, 0.24).setDepth(2);
     this.createArchitecture();
 
     this.platforms = this.physics.add.staticGroup();
@@ -37,8 +51,7 @@ export class WorldScene extends Phaser.Scene {
       [4700,545,300],[5010,455,180]
     ].forEach(([x,y,w]) => this.addPlatform(x,y,w,22,0x28292b));
 
-    const spawnX = this.save.checkpoint || 160;
-    this.player = new Player(this, spawnX, 575);
+    this.player = new Player(this, this.save.checkpoint || 160, 575);
     this.physics.add.collider(this.player, this.platforms);
 
     this.enemies = this.physics.add.group({ allowGravity: true });
@@ -55,29 +68,23 @@ export class WorldScene extends Phaser.Scene {
       {name:"Mira",text:"Do not mistake survival for a blessing. The mark on your hand has been seen before."},
       {name:"Ash",text:"By whom?"},
       {name:"Mira",text:"The royal house. They called it a gift. The things below called it a lock."}
-    ],0xb68b70);
+    ]);
     this.bram = new NPC(this, 1910, 620, "bram", "Bram", [
       {name:"Bram",text:"That sword is broken in three places. The fourth is probably hiding under the rust."},
       {name:"Ash",text:"It still cuts."},
       {name:"Bram",text:"So does a cracked bottle. Bring me a Bell Shard and I can make the edge remember what it was."},
-      {name:"Bram",text:"Until then, keep your guard high. The Hollowed telegraph their swings, but they do not forgive mistakes."}
-    ],0xc09a72);
-    this.npcs = [this.mira,this.bram];
+      {name:"Bram",text:"The Hollowed telegraph their swings. Watch for the red flare, then punish the recovery."}
+    ]);
+    this.npcs = [this.mira, this.bram];
 
-    this.boss = new Bellkeeper(this, 4510, 575);
-    this.physics.add.collider(this.boss, this.platforms);
-    this.boss.setActive(true);
-    if (this.save.bossDefeated) {
-      this.boss.destroy();
-      this.boss = null;
-    }
+    this.boss = this.save.bossDefeated ? null : new Bellkeeper(this, 4510, 575);
+    if (this.boss) this.physics.add.collider(this.boss, this.platforms);
 
     this.hud = new HUD(this);
     this.dialogue = new DialogueSystem(this);
     this.keys = this.input.keyboard.addKeys({
       interact: Phaser.Input.Keyboard.KeyCodes.E,
-      space: Phaser.Input.Keyboard.KeyCodes.SPACE,
-      esc: Phaser.Input.Keyboard.KeyCodes.ESC
+      space: Phaser.Input.Keyboard.KeyCodes.SPACE
     });
 
     this.cameras.main.startFollow(this.player, true, 0.08, 0.08);
@@ -96,21 +103,19 @@ export class WorldScene extends Phaser.Scene {
     this.pauseLayer.add([shade,pauseTitle,pauseSub]);
 
     this.input.keyboard.on("keydown-ESC", () => {
-      if (this.defeated || this.dialogue.active) return;
-      this.paused = !this.paused;
-      this.physics.world.isPaused = this.paused;
+      if(this.defeated||this.dialogue.active)return;
+      this.paused=!this.paused;
+      this.physics.world.isPaused=this.paused;
       this.pauseLayer.setVisible(this.paused);
     });
     this.input.keyboard.on("keydown-R", () => {
-      if (!this.paused || this.dialogue.active) return;
+      if(!this.paused||this.dialogue.active)return;
       SaveSystem.reset();
       this.scene.restart();
     });
     this.input.on("pointerdown", pointer => {
-      if (pointer.leftButtonDown() && !this.paused && !this.defeated && !this.dialogue.active) {
-        this.player.attackUntil = this.time.now + 230;
-        this.player.attackCooldownUntil = this.time.now + 390;
-        this.player.hitTargets.clear();
+      if(pointer.leftButtonDown()&&!this.paused&&!this.defeated&&!this.dialogue.active){
+        this.player.beginAttack(this.time.now,1+this.player.weaponLevel,225,390);
       }
     });
 
@@ -118,12 +123,23 @@ export class WorldScene extends Phaser.Scene {
     this.spawnAtmosphere();
     this.hud.announce("THE AIR TASTES OF COLD ASH.");
     document.getElementById("boot-message")?.classList.add("ready");
+
+    if(!this.save.introSeen){
+      this.save=SaveSystem.write({introSeen:true});
+      this.dialogue.start([
+        {name:"Mira",text:"Don't move. Something heard you wake."},
+        {name:"Ash",text:"I was hoping for a warmer welcome."},
+        {name:"Mira",text:"Stay behind me. If the chapel doors open, run."},
+        {name:"Ash",text:"And if they don't?"},
+        {name:"Mira",text:"Then we find out what has been knocking."}
+      ]);
+    }
   }
 
   createArchitecture() {
-    const g = this.add.graphics().setDepth(4);
-    for (let i=0;i<27;i++) {
-      const x=70+i*198, h=130+((i*47)%170);
+    const g=this.add.graphics().setDepth(4);
+    for(let i=0;i<7;i++){
+      const x=70+i*198,h=130+((i*47)%170);
       g.fillStyle(0x171c23,0.92);
       g.fillPoints([{x:x-35,y:620},{x:x-28,y:620-h},{x:x-12,y:620-h-22},{x:x+10,y:620-h-8},{x:x+31,y:620},{x:x+18,y:620}],true);
       g.lineStyle(2,0x34383d,0.55);
@@ -145,16 +161,17 @@ export class WorldScene extends Phaser.Scene {
       g.fillTriangle(x,y,x+14+i%11,y-5-i%9,x+28,y+5);
     }
     for(const x of [3350,5100]){
-      g.fillStyle(0x252a30,1);g.fillRoundedRect(x,525,38,110,4);
-      g.fillStyle(0x6d4b3d,0.3);g.fillEllipse(x+19,520,46,18);
+      g.fillStyle(0x252a30,1);
+      g.fillRoundedRect(x,525,38,110,4);
+      g.fillStyle(0x6d4b3d,0.3);
+      g.fillEllipse(x+19,520,46,18);
     }
-    // The sealed arch before the belfry.
     g.lineStyle(12,0x252a30,0.95);
-    g.strokeCircle(4860,390,132);
+    g.strokeCircle(4510,390,132);
     g.lineStyle(3,0x87745e,0.45);
-    g.strokeCircle(4860,390,112);
+    g.strokeCircle(4510,390,112);
     g.fillStyle(0x090d12,0.45);
-    g.fillCircle(4860,390,104);
+    g.fillCircle(4510,390,104);
   }
 
   addPlatform(x,y,width,height,color){
@@ -162,6 +179,31 @@ export class WorldScene extends Phaser.Scene {
     this.platforms.add(p);
     this.add.rectangle(x,y-height/2+2,width,4,0x777066,0.35).setDepth(3);
     return p;
+  }
+
+  spawnEnemy(x,y,min,max){
+    const enemy=new Hollowed(this,x,y,min,max).setDepth(16);
+    this.enemies.add(enemy);
+    return enemy;
+  }
+
+  spawnDust(x,y,count,color){
+    for(let i=0;i<count;i++){
+      const dot=this.add.circle(x,y,Phaser.Math.Between(2,4),color,Phaser.Math.FloatBetween(0.35,0.8)).setDepth(30);
+      this.tweens.add({
+        targets:dot,x:x+Phaser.Math.Between(-42,42),y:y+Phaser.Math.Between(-35,25),
+        alpha:0,scale:0.1,duration:Phaser.Math.Between(240,520),onComplete:()=>dot.destroy()
+      });
+    }
+  }
+
+  spawnAtmosphere(){
+    this.embers=[];
+    for(let i=0;i<58;i++){
+      const mote=this.add.circle(Phaser.Math.Between(0,this.worldWidth),Phaser.Math.Between(80,650),
+        Phaser.Math.FloatBetween(1,2.5),i%4===0?0xb87558:0xb5aaa0,Phaser.Math.FloatBetween(0.12,0.35)).setDepth(8);
+      this.embers.push({mote,speed:Phaser.Math.FloatBetween(7,19),sway:Phaser.Math.FloatBetween(4,16),phase:Math.random()*6.28});
+    }
   }
 
   createCheckpoints(){
@@ -177,29 +219,9 @@ export class WorldScene extends Phaser.Scene {
     }
   }
 
-  spawnEnemy(x,y,min,max){
-    const enemy = new Hollowed(this,x,y,min,max).setDepth(16);\n    this.enemies.add(enemy);\n    return enemy;
-  }
-
-  spawnDust(x,y,count,color){
-    for(let i=0;i<count;i++){
-      const dot=this.add.circle(x,y,Phaser.Math.Between(2,4),color,Phaser.Math.FloatBetween(0.35,0.8)).setDepth(30);
-      this.tweens.add({targets:dot,x:x+Phaser.Math.Between(-42,42),y:y+Phaser.Math.Between(-35,25),alpha:0,scale:0.1,duration:Phaser.Math.Between(240,520),onComplete:()=>dot.destroy()});
-    }
-  }
-
-  spawnAtmosphere(){
-    this.embers=[];
-    for(let i=0;i<58;i++){
-      const mote=this.add.circle(Phaser.Math.Between(0,this.worldWidth),Phaser.Math.Between(80,650),
-        Phaser.Math.FloatBetween(1,2.5),i%4===0?0xb87558:0xb5aaa0,Phaser.Math.FloatBetween(0.12,0.35)).setDepth(8);
-      this.embers.push({mote,speed:Phaser.Math.FloatBetween(7,19),sway:Phaser.Math.FloatBetween(4,16),phase:Math.random()*6.28});
-    }
-  }
-
   updateCheckpoints(){
     for(const cp of this.checkpoints){
-      const near=Math.abs(this.player.x-cp.x)<52 && Math.abs(this.player.y-620)<100;
+      const near=Math.abs(this.player.x-cp.x)<52&&Math.abs(this.player.y-620)<100;
       cp.glow.setAlpha(near?0.42:0.12);
       if(near&&!cp.active){
         cp.active=true;
@@ -213,22 +235,62 @@ export class WorldScene extends Phaser.Scene {
   interact(){
     if(this.dialogue.active)return;
     if(this.mira.near){this.mira.interact();return;}
-    if(this.bram.near){this.bram.interact();return;}
+    if(this.bram.near){
+      if(this.save.bellShard&&this.save.weaponLevel<1){this.reforgeWeapon();return;}
+      this.bram.interact();
+      return;
+    }
     const cp=this.checkpoints.find(c=>Math.abs(this.player.x-c.x)<60);
-    if(cp){this.save=SaveSystem.write({checkpoint:cp.x});this.hud.announce("YOUR MARK IS REMEMBERED.");}
+    if(cp){
+      this.save=SaveSystem.write({checkpoint:cp.x});
+      this.hud.announce("YOUR MARK IS REMEMBERED.");
+    }
+  }
+
+  reforgeWeapon(){
+    this.save=SaveSystem.write({bellShard:false,weaponLevel:1});
+    this.player.upgradeWeapon(1);
+    this.hud.announce("THE MOURNING EDGE REMEMBERS.");
+    this.dialogue.start([
+      {name:"Bram",text:"Hold still. This shard has a pulse. It needs to be folded into the old steel, not hammered through it."},
+      {name:"Ash",text:"And now?"},
+      {name:"Bram",text:"Now the blade can bite through things it could only scratch before. Try not to waste it."}
+    ]);
   }
 
   onEnemyDefeated(){this.hud.announce("THE HOLLOWED FALLS QUIET.");}
 
   onBellkeeperDefeated(){
-    this.save=SaveSystem.write({bossDefeated:true});
-    this.hud.announce("BELL SHARD ACQUIRED. THE SEAL IS BROKEN.");
+    this.save=SaveSystem.write({bossDefeated:true,bellShard:true,dashUnlocked:true});
+    this.player.unlockDash();
+    this.boss=null;
+    this.hud.announce("BELL SHARD ACQUIRED. ASHEN DASH UNSEALED.");
     this.dialogue.start([
       {name:"Ash",text:"A royal crest. Beneath all that rust."},
       {name:"Mira",text:"The royal family called the mark a blessing. The things below called it a prison."},
       {name:"Ash",text:"And what does that make me?"},
       {name:"Mira",text:"The question they buried with the king."}
     ]);
+  }
+
+  onChapterComplete(){
+    if(this.chapterComplete)return;
+    this.chapterComplete=true;
+    this.physics.world.isPaused=true;
+    this.add.rectangle(640,360,1280,720,0x08090d,0.88).setScrollFactor(0).setDepth(250);
+    this.add.text(640,270,"ASHENVEIL",{
+      fontFamily:"Cinzel, serif",fontSize:"15px",color:"#a98a72",letterSpacing:8
+    }).setOrigin(0.5).setScrollFactor(0).setDepth(251);
+    this.add.text(640,330,"CHAPTER I COMPLETE",{
+      fontFamily:"Cinzel, serif",fontSize:"34px",color:"#e4d8c8",letterSpacing:5
+    }).setOrigin(0.5).setScrollFactor(0).setDepth(251);
+    this.add.text(640,395,"THE BELLS HAVE FALLEN SILENT. SOMETHING ELSE HAS BEGUN TO SING.",{
+      fontFamily:"Inter, sans-serif",fontSize:"11px",color:"#a99d91",letterSpacing:2
+    }).setOrigin(0.5).setScrollFactor(0).setDepth(251);
+    this.add.text(640,465,"PRESS R TO BEGIN AGAIN",{
+      fontFamily:"Inter, sans-serif",fontSize:"10px",color:"#8c8178",letterSpacing:3
+    }).setOrigin(0.5).setScrollFactor(0).setDepth(251);
+    this.input.keyboard.once("keydown-R",()=>{SaveSystem.reset();this.scene.restart();});
   }
 
   onPlayerDefeated(){
@@ -246,15 +308,21 @@ export class WorldScene extends Phaser.Scene {
   }
 
   update(time,delta){
-    if(this.paused||this.defeated)return;
+    if(this.paused||this.defeated||this.chapterComplete)return;
     if(this.dialogue.active){this.dialogue.update(time,delta);return;}
     if(Phaser.Input.Keyboard.JustDown(this.keys.interact))this.interact();
     this.player.update(time,delta);
+    const region=this.player.x<1280?"THE BROKEN CHAPEL":
+      this.player.x<2400?"ASHEN VILLAGE":
+      this.player.x<3500?"WEEPING WOODS":
+      this.player.x<4700?"THE DROWNED BELFRY":"BELLKEEPER'S CRYPT";
+    if(this.hud.title.text!==region)this.hud.title.setText(region);
     for(const enemy of this.enemies.getChildren())if(enemy.active)enemy.update(time,this.player);
     for(const npc of this.npcs)npc.update(this.player);
     this.updateCheckpoints();
     if(this.boss&&this.player.x>4050)this.boss.awaken();
     if(this.boss?.active)this.boss.update(time,this.player);
+    if(this.save.bossDefeated&&this.player.x>5070)this.onChapterComplete();
     for(const e of this.embers){
       e.mote.y-=e.speed*delta/1000;
       e.mote.x+=Math.sin(time/1100+e.phase)*e.sway*delta/1000;
