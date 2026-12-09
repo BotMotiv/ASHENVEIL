@@ -178,7 +178,7 @@ export class WorldScene extends Phaser.Scene {
   }
 
   spawnEnemy(x,y,min,max){
-    return new Hollowed(this,x,y,min,max).setDepth(16);
+    const enemy = new Hollowed(this,x,y,min,max).setDepth(16);\n    this.enemies.add(enemy);\n    return enemy;
   }
 
   spawnDust(x,y,count,color){
