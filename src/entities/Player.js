@@ -1,0 +1,162 @@
+export class Player extends Phaser.Physics.Arcade.Sprite {
+  constructor(scene, x, y) {
+    super(scene, x, y, "ash");
+    scene.add.existing(this);
+    scene.physics.add.existing(this);
+
+    this.setDepth(20);
+    this.setScale(0.92);
+    this.setSize(34, 82);
+    this.setOffset(31, 35);
+    this.setCollideWorldBounds(true);
+    this.setMaxVelocity(430, 1100);
+    this.body.setGravityY(0);
+
+    this.maxHealth = 5;
+    this.health = 5;
+    this.facing = 1;
+    this.moveSpeed = 265;
+    this.jumpSpeed = 650;
+    this.dashSpeed = 690;
+    this.dashUntil = 0;
+    this.dashCooldownUntil = 0;
+    this.attackUntil = 0;
+    this.attackCooldownUntil = 0;
+    this.invulnerableUntil = 0;
+    this.hitTargets = new Set();
+    this.wasGrounded = false;
+    this.keys = scene.input.keyboard.addKeys({
+      left: Phaser.Input.Keyboard.KeyCodes.A,
+      right: Phaser.Input.Keyboard.KeyCodes.D,
+      jump: Phaser.Input.Keyboard.KeyCodes.SPACE,
+      up: Phaser.Input.Keyboard.KeyCodes.W,
+      attack: Phaser.Input.Keyboard.KeyCodes.J,
+      dash: Phaser.Input.Keyboard.KeyCodes.K,
+      shift: Phaser.Input.Keyboard.KeyCodes.SHIFT,
+      esc: Phaser.Input.Keyboard.KeyCodes.ESC
+    });
+    this.cursors = scene.input.keyboard.createCursorKeys();
+    this.attackFx = scene.add.graphics().setDepth(25);
+    this.trailFx = scene.add.graphics().setDepth(18);
+    this.scene.events.once("shutdown", () => {
+      this.attackFx.destroy();
+      this.trailFx.destroy();
+    });
+  }
+
+  update(time, delta) {
+    if (!this.active || !this.body) return;
+    const left = this.keys.left.isDown || this.cursors.left.isDown;
+    const right = this.keys.right.isDown || this.cursors.right.isDown;
+    const jumpPressed = Phaser.Input.Keyboard.JustDown(this.keys.jump) ||
+      Phaser.Input.Keyboard.JustDown(this.keys.up) ||
+      Phaser.Input.Keyboard.JustDown(this.cursors.up);
+    const dashPressed = Phaser.Input.Keyboard.JustDown(this.keys.dash) ||
+      Phaser.Input.Keyboard.JustDown(this.keys.shift);
+    const attackPressed = Phaser.Input.Keyboard.JustDown(this.keys.attack);
+
+    if (left) this.facing = -1;
+    if (right) this.facing = 1;
+
+    const dashing = time < this.dashUntil;
+    if (dashPressed && time >= this.dashCooldownUntil && !dashing) {
+      this.dashUntil = time + 190;
+      this.dashCooldownUntil = time + 850;
+      this.invulnerableUntil = Math.max(this.invulnerableUntil, time + 230);
+      this.scene.cameras.main.shake(75, 0.0025);
+      this.scene.spawnDust(this.x, this.y + 35, 9, 0xb9a18b);
+    }
+
+    if (dashing) {
+      this.setVelocityX(this.facing * this.dashSpeed);
+      this.setVelocityY(0);
+      this.body.allowGravity = false;
+      this.trailFx.clear();
+      this.trailFx.fillStyle(0xb8a18b, 0.14);
+      for (let i = 0; i < 4; i++) {
+        this.trailFx.fillEllipse(this.x - this.facing * (i * 17), this.y + 4, 34 - i * 4, 58 - i * 5);
+      }
+    } else {
+      this.body.allowGravity = true;
+      this.trailFx.clear();
+      const target = (right ? 1 : 0) - (left ? 1 : 0);
+      const accel = this.body.blocked.down ? 1900 : 1050;
+      this.setVelocityX(Phaser.Math.Linear(this.body.velocity.x, target * this.moveSpeed, Math.min(1, accel * delta / 1000 / this.moveSpeed)));
+      if (!target && Math.abs(this.body.velocity.x) < 9) this.setVelocityX(0);
+      if (jumpPressed && this.body.blocked.down) {
+        this.setVelocityY(-this.jumpSpeed);
+        this.scene.spawnDust(this.x, this.y + 44, 7, 0x9d958a);
+      }
+    }
+
+    if (attackPressed && time >= this.attackCooldownUntil) {
+      this.attackUntil = time + 230;
+      this.attackCooldownUntil = time + 390;
+      this.hitTargets.clear();
+      this.scene.spawnDust(this.x + this.facing * 28, this.y + 2, 4, 0xd4b08a);
+    }
+
+    this.setFlipX(this.facing < 0);
+    const moving = Math.abs(this.body.velocity.x) > 35;
+    if (this.body.blocked.down && !dashing) {
+      this.rotation = moving ? Math.sin(time / 65) * 0.035 : Math.sin(time / 410) * 0.012;
+    } else {
+      this.rotation = Phaser.Math.Clamp(this.body.velocity.y / 900, -0.16, 0.16);
+    }
+
+    if (time < this.invulnerableUntil) {
+      this.setAlpha(Math.floor(time / 55) % 2 ? 0.48 : 1);
+    } else {
+      this.setAlpha(1);
+    }
+    this.drawAttack(time);
+    if (time < this.attackUntil) this.resolveAttack();
+  }
+
+  drawAttack(time) {
+    this.attackFx.clear();
+    if (time >= this.attackUntil) return;
+    const progress = 1 - (this.attackUntil - time) / 230;
+    const cx = this.x + this.facing * 25;
+    const cy = this.y - 1;
+    const reach = 62 + Math.sin(progress * Math.PI) * 12;
+    this.attackFx.lineStyle(5 - progress * 2, 0xd9c6a6, 0.9 - progress * 0.35);
+    this.attackFx.beginPath();
+    this.attackFx.arc(cx, cy, reach, this.facing > 0 ? -1.12 : Math.PI + 0.12, this.facing > 0 ? 0.92 : Math.PI + 2.2, false);
+    this.attackFx.strokePath();
+    this.attackFx.lineStyle(1, 0xf1dfc5, 0.8);
+    this.attackFx.strokeCircle(cx + this.facing * 38, cy - 5, 4);
+  }
+
+  resolveAttack() {
+    const enemies = this.scene.enemies.getChildren();
+    for (const enemy of enemies) {
+      if (!enemy.active || this.hitTargets.has(enemy)) continue;
+      const dx = enemy.x - this.x;
+      const dy = Math.abs(enemy.y - this.y);
+      if (Math.sign(dx) === this.facing && Math.abs(dx) < 112 && dy < 74) {
+        this.hitTargets.add(enemy);
+        enemy.takeDamage(1, this.facing);
+      }
+    }
+  }
+
+  takeDamage(amount, sourceX, time) {
+    if (time < this.invulnerableUntil || time < this.dashUntil) return false;
+    this.health = Math.max(0, this.health - amount);
+    this.invulnerableUntil = time + 950;
+    this.setVelocity((this.x < sourceX ? -1 : 1) * 260, -250);
+    this.scene.cameras.main.shake(180, 0.006);
+    this.scene.spawnDust(this.x, this.y, 14, 0x9d5548);
+    this.scene.hud.updateHealth(this.health, this.maxHealth);
+    if (this.health <= 0) this.scene.onPlayerDefeated();
+    return true;
+  }
+
+  restore() {
+    this.health = this.maxHealth;
+    this.invulnerableUntil = 0;
+    this.setAlpha(1);
+    this.scene.hud.updateHealth(this.health, this.maxHealth);
+  }
+}
