@@ -111,7 +111,7 @@ export class Oathbound extends Phaser.Physics.Arcade.Sprite {
 
   takeDamage(amount, knockback, attackKind = "light") {
     if (this.dead) return;
-    const fromFront = Math.sign(knockback) === this.direction;
+    const fromFront = Math.sign(knockback) === -this.direction;
     const guarding = this.scene.time.now >= this.guardBrokenUntil &&
       (this.state === "guard" || this.state === "advance" || this.state === "windup");
     if (guarding && fromFront && attackKind !== "heavy") {
