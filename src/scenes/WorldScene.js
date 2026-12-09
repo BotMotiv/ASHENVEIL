@@ -1,3 +1,16 @@
+import ashSheetUrl from "../../assets/ash-sheet.svg?url";
+import hollowedUrl from "../../assets/hollowed.svg?url";
+import oathboundUrl from "../../assets/oathbound.svg?url";
+import mourningWispUrl from "../../assets/mourning-wisp.svg?url";
+import chapelBgUrl from "../../assets/broken-chapel.svg?url";
+import villageBgUrl from "../../assets/ashen-village.svg?url";
+import woodsBgUrl from "../../assets/weeping-woods.svg?url";
+import belfryBgUrl from "../../assets/drowned-belfry.svg?url";
+import cryptBgUrl from "../../assets/bellkeepers-crypt.svg?url";
+import miraUrl from "../../assets/mira.svg?url";
+import bramUrl from "../../assets/bram.svg?url";
+import bellkeeperUrl from "../../assets/bellkeeper.svg?url";
+
 import { Player } from "../entities/Player.js";
 import { Hollowed } from "../entities/Hollowed.js";
 import { Cinderling } from "../entities/Cinderling.js";
@@ -13,21 +26,38 @@ export class WorldScene extends Phaser.Scene {
   constructor() { super("WorldScene"); }
 
   preload() {
-    this.load.spritesheet("ash", "./assets/ash-sheet.svg", { frameWidth: 96, frameHeight: 128 });
-    this.load.image("hollowed", "./assets/hollowed.svg");
-    this.load.image("oathbound", "./assets/oathbound.svg");
-    this.load.image("mourning-wisp", "./assets/mourning-wisp.svg");
-    this.load.image("chapel-bg", "./assets/broken-chapel.svg");
-    this.load.image("village-bg", "./assets/ashen-village.svg");
-    this.load.image("woods-bg", "./assets/weeping-woods.svg");
-    this.load.image("belfry-bg", "./assets/drowned-belfry.svg");
-    this.load.image("crypt-bg", "./assets/bellkeepers-crypt.svg");
-    this.load.image("mira", "./assets/mira.svg");
-    this.load.image("bram", "./assets/bram.svg");
-    this.load.image("bellkeeper", "./assets/bellkeeper.svg");
+    // Vite resolves imported asset URLs for the deployed /ASHENVEIL/ path.
+    // Report failures rather than silently showing Phaser missing-texture tiles.
+    this.load.on("loaderror", file => {
+      console.error("[ASHENVEIL] Failed to load " + file.key + ": " + file.src);
+    });
+    this.load.spritesheet("ash", ashSheetUrl, { frameWidth: 96, frameHeight: 128 });
+    this.load.image("hollowed", hollowedUrl);
+    this.load.image("oathbound", oathboundUrl);
+    this.load.image("mourning-wisp", mourningWispUrl);
+    this.load.image("chapel-bg", chapelBgUrl);
+    this.load.image("village-bg", villageBgUrl);
+    this.load.image("woods-bg", woodsBgUrl);
+    this.load.image("belfry-bg", belfryBgUrl);
+    this.load.image("crypt-bg", cryptBgUrl);
+    this.load.image("mira", miraUrl);
+    this.load.image("bram", bramUrl);
+    this.load.image("bellkeeper", bellkeeperUrl);
   }
 
   create() {
+    const requiredTextures = ["ash","hollowed","oathbound","mourning-wisp","chapel-bg","village-bg","woods-bg","belfry-bg","crypt-bg","mira","bram","bellkeeper"];
+    const missingTextures = requiredTextures.filter(key => !this.textures.exists(key));
+    if (missingTextures.length) {
+      const message = "ASHENVEIL could not load: " + missingTextures.join(", ");
+      console.error(message);
+      const boot = document.getElementById("boot-message");
+      if (boot) {
+        boot.classList.remove("ready");
+        boot.innerHTML = "THE HOLLOW FLAME FALTERS<span>Some game art failed to load. Refresh the page; if it persists, open F12 → Console.</span>";
+      }
+      throw new Error(message);
+    }
     this.worldWidth = 5200;
     this.save = SaveSystem.read();
     this.chapterComplete = false;
