@@ -115,6 +115,13 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
     const moving=Math.abs(this.body.velocity.x)>35;
     if(grounded&&!dashing)this.rotation=moving?Math.sin(time/65)*0.035:Math.sin(time/410)*0.012;
     else this.rotation=Phaser.Math.Clamp(this.body.velocity.y/900,-0.16,0.16);
+
+    const animationKey = dashing ? "ash-run" :
+      this.body.velocity.y < -55 ? "ash-jump" :
+      this.body.velocity.y > 75 ? "ash-fall" :
+      grounded && moving ? "ash-run" : "ash-idle";
+    if(this.anims.currentAnim?.key!==animationKey)this.anims.play(animationKey,true);
+
     this.setAlpha(time<this.invulnerableUntil?(Math.floor(time/55)%2?0.48:1):1);
     this.drawAttack(time);
     if(time<this.attackUntil)this.resolveAttack();
