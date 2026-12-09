@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="720" viewBox="0 0 1920 720">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#171e29"/><stop offset=".48" stop-color="#33343a"/><stop offset="1" stop-color="#151a20"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#a47b65" stop-opacity=".34"/><stop offset="1" stop-color="#a47b65" stop-opacity="0"/></radialGradient>
+ <linearGradient id="stone" x2="0" y2="1"><stop stop-color="#36383d"/><stop offset="1" stop-color="#171b22"/></linearGradient>
+</defs>
+<rect width="1920" height="720" fill="url(#sky)"/>
+<ellipse cx="970" cy="330" rx="760" ry="480" fill="url(#glow)"/>
+<circle cx="1400" cy="150" r="94" fill="#c0b2a2" opacity=".08"/>
+<!-- distant spires -->
+<g fill="#111720" opacity=".8">
+ <path d="M0 480 L0 310 L55 260 L72 170 L89 262 L150 320 L150 480Z"/>
+ <path d="M210 490 L220 310 L260 270 L282 110 L305 270 L355 320 L360 490Z"/>
+ <path d="M1530 490 L1540 330 L1590 280 L1618 95 L1640 282 L1690 330 L1700 490Z"/>
+ <path d="M1770 500 L1780 350 L1820 300 L1840 205 L1860 302 L1900 350 L1920 500Z"/>
+</g>
+<!-- ruined nave arches -->
+<g fill="none" stroke="#222832" stroke-width="28" opacity=".9">
+ <path d="M-120 610 Q-90 160 170 170 Q420 180 450 610"/>
+ <path d="M260 610 Q290 110 550 120 Q810 130 840 610"/>
+ <path d="M680 610 Q710 90 970 100 Q1230 110 1260 610"/>
+ <path d="M1100 610 Q1130 150 1390 160 Q1650 170 1680 610"/>
+ <path d="M1510 610 Q1540 230 1750 240 Q1960 250 1990 610"/>
+</g>
+<g fill="url(#stone)" stroke="#4a4a4c" stroke-width="5">
+ <path d="M60 620 L75 220 L130 180 L183 220 L200 620Z"/>
+ <path d="M460 620 L475 190 L530 150 L585 190 L600 620Z"/>
+ <path d="M870 620 L885 170 L940 130 L995 170 L1010 620Z"/>
+ <path d="M1280 620 L1295 220 L1350 180 L1405 220 L1420 620Z"/>
+ <path d="M1690 620 L1705 280 L1760 240 L1815 280 L1830 620Z"/>
+</g>
+<!-- broken upper masonry -->
+<g fill="#252a32" stroke="#45464a" stroke-width="3">
+ <path d="M0 0 L210 0 L230 45 L190 60 L160 35 L110 70 L70 42 L40 60 L0 45Z"/>
+ <path d="M400 0 L590 0 L610 28 L570 48 L535 30 L500 66 L470 39 L430 52Z"/>
+ <path d="M930 0 L1120 0 L1150 55 L1110 66 L1080 35 L1045 60 L1010 34 L970 52Z"/>
+ <path d="M1450 0 L1640 0 L1670 40 L1620 60 L1590 32 L1550 65 L1510 37 L1470 50Z"/>
+</g>
+<!-- far windows -->
+<g fill="#b18468" opacity=".17">
+ <path d="M90 420 Q100 300 140 300 Q180 300 190 420Z"/>
+ <path d="M490 410 Q500 280 540 280 Q580 280 590 410Z"/>
+ <path d="M900 390 Q910 250 950 250 Q990 250 1000 390Z"/>
+ <path d="M1310 420 Q1320 300 1360 300 Q1400 300 1410 420Z"/>
+ <path d="M1720 450 Q1730 330 1770 330 Q1810 330 1820 450Z"/>
+</g>
+<!-- floor haze -->
+<path d="M0 560 Q280 510 520 560 T1000 550 T1450 560 T1920 535 L1920 720 L0 720Z" fill="#11161d" opacity=".64"/>
+<g fill="#d5c2ad" opacity=".1">
+ <circle cx="260" cy="520" r="2"/><circle cx="430" cy="590" r="3"/><circle cx="740" cy="540" r="2"/>
+ <circle cx="1060" cy="585" r="2"/><circle cx="1320" cy="530" r="3"/><circle cx="1670" cy="590" r="2"/>
+</g>
+</svg>
