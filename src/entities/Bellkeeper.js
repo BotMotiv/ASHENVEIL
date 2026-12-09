@@ -11,6 +11,7 @@ export class Bellkeeper extends Phaser.Physics.Arcade.Sprite {
     this.maxHealth = 18;
     this.health = 18;
     this.phase = 1;
+    this.lastPhase = 1;
     this.state = "dormant";
     this.stateUntil = 0;
     this.direction = -1;
@@ -34,6 +35,18 @@ export class Bellkeeper extends Phaser.Physics.Arcade.Sprite {
   update(time, player) {
     if (this.dead || this.state === "dormant" || !this.active) return;
     this.phase = this.health <= 6 ? 3 : this.health <= 12 ? 2 : 1;
+    if (this.phase !== this.lastPhase) {
+      this.lastPhase = this.phase;
+      this.setTint(this.phase === 3 ? 0xffb18d : 0xe7c7a8);
+      this.scene.time.delayedCall(260, () => {
+        if (this.active) this.clearTint();
+      });
+      this.scene.hud.announce(this.phase === 2
+        ? "THE BELLKEEPER'S ARMOUR BEGINS TO SPLIT."
+        : "THE HOLLOW THING BREAKS FREE.");
+      this.scene.cameras.main.shake(320, this.phase === 3 ? 0.009 : 0.006);
+      this.scene.spawnDust(this.x, this.y - 28, 28, 0xc18a64);
+    }
     this.direction = player.x < this.x ? -1 : 1;
     this.setFlipX(this.direction < 0);
     this.tell.clear();
